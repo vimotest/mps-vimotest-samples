@@ -2,6 +2,8 @@
 
 This repository contains sample projects for the ViMoTest language (https://github.com/vimotest/mps-vimotest).
 
+Documentation: https://github.com/vimotest/mps-vimotest/wiki (start with [Getting Started](https://github.com/vimotest/mps-vimotest/wiki/Getting-Started)).
+
 ## Task Manager
 
 ![TaskListViewModel](screenshots/screenshot_vimotest_taskview_viewmodel.png)
@@ -17,7 +19,7 @@ See: [Task Manager Example](taskmanager/Readme.md)
 
 ## Setup Option 1: Via Gradle
 
-* ensure you use Java 20 (required by Gradle 8.2)
+* ensure you use JDK 17 or newer to run Gradle (the wrapper uses Gradle 8.10.2; CI builds with JDK 21)
 * execute `gradlew openProjectInMps` (Windows), `./gradlew openProjectInMps` (MacOS/Linux)
   * this downloads MPS for your current OS and creates an executable installation in `build/mps-bundle`
   * Windows: executes `build/mps-bundle/mps/bin/mps.bat`
@@ -28,12 +30,12 @@ See: [Task Manager Example](taskmanager/Readme.md)
 
 ## Setup Option 2: Install MPS Manually
 
-* download MPS 2024.1.1 from https://www.jetbrains.com/mps/download/
+* download MPS 2026.2 from https://www.jetbrains.com/mps/download/
 * download `vimotest-plugins-all.zip` from the latest release: https://github.com/vimotest/mps-vimotest/releases/latest
-* extract the downloaded ZIP, such that there are three ZIPs in the folder
-  * `mps-vimotest.zip`, `alfi.zip`, `CppBaseLanguage.zip`
+* extract the downloaded ZIP, such that there are four ZIPs in the folder
+  * `mps-vimotest.zip`, `alfi.zip`, `CppBaseLanguage.zip`, `CsBaseLanguage.zip`
 * start MPS and install the plugins via `Settings`/`Plugins`/`Install Plugin from Disk...`
-  * select sequentially the three ZIPs in this order: `CppBaseLanguage.zip`, `alfi.zip`, `mps-vimotest.zip`
+  * select sequentially the four ZIPs in this order: `CppBaseLanguage.zip`, `CsBaseLanguage.zip`, `alfi.zip`, `mps-vimotest.zip`
   * restart MPS
 
 ## Setup Option 3: Download ViMoTest MPS Bundle
@@ -46,7 +48,8 @@ See: [Task Manager Example](taskmanager/Readme.md)
     * Important: MacOS will not allow to run the downloaded application, because it is not signed, you can allow it by executing the following command in the terminal: `xattr -dr com.apple.quarantine /path/to/extracted/Contents`
   * Linux: `vimotest-mps-bundle-linux-x64.zip`
 * extract the downloaded ZIP and start MPS
-  * Windows/Linus: `bin/mps.bat`
+  * Windows: `bin/mps.bat`
+  * Linux: `bin/mps.sh`
   * MacOS: `Contents/MacOS/mps`
 
 ## Import the sample projects
