@@ -14,6 +14,10 @@ public class TaskManager {
         return task;
     }
 
+    public void deleteTask(int id) {
+        tasks.removeIf(task -> task.getId() == id);
+    }
+
     public List<Task> getTasks() {
         return tasks;
     }
