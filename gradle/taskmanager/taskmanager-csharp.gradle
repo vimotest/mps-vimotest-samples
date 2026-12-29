@@ -1,0 +1,38 @@
+def csharpProjectDir = "$projectDir/taskmanager-csharp"
+
+task copyGeneratedCsharpSources(type: Sync) {
+    group 'taskmanager'
+    description 'Copy the generated C# sources to taskmanager-csharp'
+
+    from taskmanagerSourceGenDir
+    into "$csharpProjectDir/TaskManager/Generated"
+    include '**/*.cs'
+    exclude '**/*Tests.cs', '**/*TestEnvironment*.cs'
+    includeEmptyDirs = false
+}
+
+task copyGeneratedCsharpTests(type: Sync) {
+    group 'taskmanager'
+    description 'Copy the generated C# tests to taskmanager-csharp'
+
+    from taskmanagerSourceGenDir
+    into "$csharpProjectDir/TaskManager.Tests/Generated"
+    include '**/*Tests.cs', '**/*TestEnvironment.cs'
+    includeEmptyDirs = false
+}
+
+task buildCsharpTaskManager(type: Exec) {
+    group 'taskmanager'
+    description 'Build the C# task manager'
+    dependsOn copyGeneratedCsharpSources, copyGeneratedCsharpTests
+
+    commandLine 'dotnet', 'build', "$csharpProjectDir/TaskManager.sln", '--configuration', 'Debug'
+}
+
+task testCsharpTaskManager(type: Exec) {
+    group 'taskmanager'
+    description 'Run the generated C# tests'
+    dependsOn buildCsharpTaskManager
+
+    commandLine 'dotnet', 'test', "$csharpProjectDir/TaskManager.sln", '--configuration', 'Debug', '--no-build', '--logger', 'console;verbosity=normal'
+}

@@ -96,8 +96,9 @@ public class TaskListViewModelImpl extends TaskListViewModel {
     @Override
     public void addNewTaskButtonClicked() {
         Task task = taskManager.addTask("<New Task>", "", "medium");
-        this.tasks.add(new TaskListViewModelTasksRowImpl(task));
-        this.selectedRow.set(this.tasks.size() - 1 + "");
+        final TaskListViewModelTasksRowImpl row = new TaskListViewModelTasksRowImpl(task);
+        this.tasks.add(row);
+        this.selectedRow.set(row.getRowHandle());
         selectionUpdated();
     }
 
@@ -109,6 +110,7 @@ public class TaskListViewModelImpl extends TaskListViewModel {
                 .orElse(null);
         if (selectedTask != null) {
             int index = tasks.indexOf(selectedTask);
+            taskManager.deleteTask(Integer.parseInt(selectedTask.getId()));
             tasks.remove(selectedTask);
             if (tasks.isEmpty()) {
                 selectedRow.set("");

@@ -14,6 +14,7 @@ ext.customMpsPlugins = [
 ]
 
 apply from: 'gradle/init-gradle-scripts.gradle'
+apply from: 'gradle/taskmanager/taskmanager.gradle'
 
 task prepareMps {
     group 'mps'

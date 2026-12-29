@@ -1,0 +1,5 @@
+ext {
+    taskmanagerSourceGenDir = "$projectDir/solutions/de.vimotest.examples.taskmanager/source_gen"
+}
+apply from: 'gradle/taskmanager/taskmanager-cpp.gradle'
+apply from: 'gradle/taskmanager/taskmanager-csharp.gradle'

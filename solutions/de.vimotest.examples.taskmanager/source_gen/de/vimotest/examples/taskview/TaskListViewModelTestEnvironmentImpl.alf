@@ -1,0 +1,17 @@
+
+
+
+
+class TaskListViewModelTestEnvironmentImpl specializes TaskListViewModelTestEnvironment {
+  
+  public Init (  ) {    
+  }
+  
+  public SetDataTableJson (   in json: String  ) {    
+  }
+  
+  public BuildSut (  ) : TaskListViewModel  {
+    return null;
+
+  }
+}
