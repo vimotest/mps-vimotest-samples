@@ -60,6 +60,8 @@
           <language id="l:e745d4a0-ccf7-4cb3-8db8-0f77222a00bf:alfi.toCppBaseLanguage" />
           <language id="l:0f0152f2-19d3-46ec-9e98-47a1e2ed7e0b:alfi.toCsBaseLanguage" />
           <language id="l:d0e1230a-72e3-4b6b-88f2-98d924f7de11:alfi.toJavaBaseLanguage" />
+          <language id="l:45198cf2-80c5-4f3a-ba3a-92c8ecda811c:de.vimotest.coverage" />
+          <language id="l:5e0eeeb3-eed4-4b9b-abeb-23480a03ca33:de.vimotest.generation.preprocessing" />
           <language id="l:611ecc9e-0703-4ab9-a13c-fb396c607716:de.vimotest.types" />
           <language id="l:ce7915b5-36b4-4478-a67c-f5a8a72ed4a0:de.vimotest.viewmodel" />
           <language id="l:716e8717-88c0-4280-8c16-b4d88567596f:de.vimotest.viewmodel.testing" />
@@ -154,7 +156,6 @@
         <path location="${basedir}/solutions/de.vimotest.examples.taskmanager/source_gen" />
       </src>
       <classpath>
-        <fileset dir="${artifacts.mps}/lib" includes="*.jar" />
         <fileset file="${artifacts.mps}/lib/mps-core.jar" />
         <fileset file="${artifacts.mps}/lib/mps-annotations.jar" />
         <fileset file="${artifacts.mps}/lib/mps-collections.jar" />
@@ -176,7 +177,15 @@
         <fileset file="${artifacts.mps}/plugins/mps-testing/languages/languageDesign/jetbrains.mps.lang.test.junit5.jar" />
         <fileset file="${artifacts.mps}/lib/junit4.jar" />
         <fileset file="${artifacts.mps}/lib/lib.jar" />
-        <fileset dir="${artifacts.mps}/plugins/mps-junit5/lib" includes="*.jar" />
+        <fileset file="${artifacts.mps}/lib/hamcrest.jar" />
+        <fileset file="${artifacts.mps}/lib/intellij.libraries.junit5.jar" />
+        <fileset file="${artifacts.mps}/lib/intellij.libraries.junit5.jupiter.jar" />
+        <fileset file="${artifacts.mps}/lib/intellij.libraries.junit5.launcher.jar" />
+        <fileset file="${artifacts.mps}/lib/intellij.libraries.junit5.vintage.jar" />
+        <fileset dir="${artifacts.mps}/plugins/mps-junit5/lib" includes="apiguardian-api-1.1.2.jar" />
+        <fileset dir="${artifacts.mps}/plugins/mps-junit5/lib" includes="opentest4j-1.3.0.jar" />
+        <fileset dir="${artifacts.mps}/plugins/mps-junit5/lib" includes="junit-platform-reporting-1.13.4.jar" />
+        <fileset dir="${artifacts.mps}/plugins/mps-junit5/lib" includes="junit-jupiter-params-5.13.4.jar" />
       </classpath>
     </javac>
     <copy todir="${build.tmp}/java/out/de.vimotest.examples.taskmanager">
