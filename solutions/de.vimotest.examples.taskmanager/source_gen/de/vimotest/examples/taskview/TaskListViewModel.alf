@@ -1,0 +1,23 @@
+
+
+
+
+
+public abstract class TaskListViewModel {
+  
+  public abstract getTasksTableRows (  ) : TaskListViewModelTasksRow [ * ]  ;
+  
+  public abstract getTasksTableSelectedRow (  ) : String  ;
+  
+  public abstract getIsAddNewTaskButtonEnabled (  ) : Boolean  ;
+  
+  public abstract getIsDeleteTaskButtonEnabled (  ) : Boolean  ;
+  
+  public abstract loadViewModel (  ) ;
+  
+  public abstract tasksTableRowSelected (   in rowHandle: String  ) ;
+  
+  public abstract addNewTaskButtonClicked (  ) ;
+  
+  public abstract deleteTaskButtonClicked (  ) ;
+}

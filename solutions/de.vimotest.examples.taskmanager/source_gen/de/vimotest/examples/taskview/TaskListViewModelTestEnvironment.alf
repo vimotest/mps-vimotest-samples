@@ -1,0 +1,12 @@
+
+
+
+
+abstract class TaskListViewModelTestEnvironment {
+  
+  public abstract Init (  ) ;
+  
+  public abstract SetDataTableJson (   in json: String  ) ;
+  
+  public abstract BuildSut (  ) : TaskListViewModel  ;
+}

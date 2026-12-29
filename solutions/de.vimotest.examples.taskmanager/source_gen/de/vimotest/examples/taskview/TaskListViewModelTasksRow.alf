@@ -1,0 +1,21 @@
+
+
+
+
+
+public abstract class TaskListViewModelTasksRow {
+  
+  public abstract getPriorityImageName (  ) : String  ;
+  
+  public abstract getTaskNameLabelText (  ) : String  ;
+  
+  public abstract getTaskNameLabelTextColor (  ) : String  ;
+  
+  public abstract getDueDateLabelText (  ) : String  ;
+  
+  public abstract getDueDateLabelToolTip (  ) : String  ;
+  
+  public abstract getDueDateLabelTextColor (  ) : String  ;
+  
+  public abstract getRowHandle (  ) : String  ;
+}

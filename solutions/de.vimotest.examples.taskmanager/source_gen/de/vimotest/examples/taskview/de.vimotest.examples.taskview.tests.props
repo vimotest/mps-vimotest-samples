@@ -1,0 +1,9 @@
+<Project>  
+  <ItemGroup>    
+    <Compile Include="$(MSBuildThisFileDirectory)TaskListViewModelTestEnvironment.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)TaskListViewModelTestEnvironmentImpl.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)TaskListViewModel_AddDeleteTests.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)TaskListViewModel_LoadTests.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)TaskListViewModel_ComplexTests.cs" />
+  </ItemGroup>
+</Project>

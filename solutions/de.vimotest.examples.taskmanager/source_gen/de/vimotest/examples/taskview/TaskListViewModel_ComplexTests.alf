@@ -1,0 +1,140 @@
+
+
+private import Testing ;
+
+class TaskListViewModel_ComplexTests {
+  
+  private sut : TaskListViewModel  ;
+  
+  private testEnvironment : TaskListViewModelTestEnvironment  ;
+  
+  
+  protected BeforeTest (  ) {
+    this.testEnvironment = new TaskListViewModelTestEnvironmentImpl (  );
+
+    this.testEnvironment.Init (  );
+
+  }
+  
+  /** 
+  Scenario: Load Tasks and Add New
+    given: sampleTasks
+     when: LoadViewModel and click AddNewTask
+     then: Tasks has 3 rows and selected row handle 2 and AddNewTask is enabled and DeleteTask is enabled */
+
+  public Load_Tasks_and_Add_New_given_sampleTasks_when_LoadViewModel_and_click_AddNewTask_then_Tasks_has_3_rows_and_selected_row_handle_2_and_AddNewTask_is_enabled_and_DeleteTask_is_enabled (  ) {
+    this.given_sampleTasks (  );
+
+    this.BuildSut (  );
+
+    this.when_LoadViewModel (  );
+
+    this.when_click_AddNewTask (  );
+
+    this.then_Tasks_has_3_rows_and_selected_row_handle_2 (  );
+
+    this.then_AddNewTask_is_enabled (  );
+
+    this.then_DeleteTask_is_enabled (  );
+
+  }
+  
+  
+  protected BuildSut (  ) {
+    this.sut = this.testEnvironment.BuildSut (  );
+
+  }
+  
+  
+  // Given Helper Definitions
+
+  
+  private sampleTasks : String = "[ { id:\"0\", name:\"Exercise\", priority:\"low\", dueDate:\"2024/01/04\" },\n  { id:\"1\", name:\"Taxes\", priority:\"high\", dueDate:\"2023/12/31\" } ]";
+  
+  public given_sampleTasks (  ) {
+    this.testEnvironment.SetDataTableJson ( this.sampleTasks );
+
+  }
+  
+  // When Helper Definitions
+
+  
+  public when_LoadViewModel (  ) {
+    this.sut.loadViewModel (  );
+
+  }
+  
+  public when_click_AddNewTask (  ) {
+    this.sut.addNewTaskButtonClicked (  );
+
+  }
+  
+  // Then Helper Definitions
+
+  
+  public then_Tasks_has_3_rows_and_selected_row_handle_2 (  ) {
+    let actualRows: TaskListViewModelTasksRow [] = this.sut.getTasksTableRows (  );
+
+    AssertEqualWithMessage ( 3, actualRows->size (  ), "Expected that table view Tasks has 3 rows, but has " + IntegerFunctions:: ToString ( actualRows->size (  ) ) );
+
+    {
+      let row0: TaskListViewModelTasksRow = actualRows[ 1 ];
+
+      AssertEqualWithMessage ( "0", row0.getRowHandle (  ), "Expected that table view Tasks row at index 0 has rowhandle <0>, but was <" + row0.getRowHandle (  ) + ">" );
+
+      AssertEqualWithMessage ( "PrioLow", row0.getPriorityImageName (  ), "Expected that image Priority has " + "image <PrioLow>" + ", but was <" + row0.getPriorityImageName (  ) + ">" );
+
+      AssertEqualWithMessage ( "Exercise", row0.getTaskNameLabelText (  ), "Expected that label Task Name has text <" + "Exercise" + ">, but was <" + row0.getTaskNameLabelText (  ) + ">" );
+
+      AssertEqualWithMessage ( "2024/01/04", row0.getDueDateLabelText (  ), "Expected that label Due Date has text <" + "2024/01/04" + ">, but was <" + row0.getDueDateLabelText (  ) + ">" );
+
+      AssertEqualWithMessage ( "4th January 2024", row0.getDueDateLabelToolTip (  ), "Expected that label Due Date has tooltip <" + "4th January 2024" + ">, but was <" + row0.getDueDateLabelToolTip (  ) + ">" );
+
+    }
+
+    {
+      let row1: TaskListViewModelTasksRow = actualRows[ 2 ];
+
+      AssertEqualWithMessage ( "1", row1.getRowHandle (  ), "Expected that table view Tasks row at index 1 has rowhandle <1>, but was <" + row1.getRowHandle (  ) + ">" );
+
+      AssertEqualWithMessage ( "PrioHigh", row1.getPriorityImageName (  ), "Expected that image Priority has " + "image <PrioHigh>" + ", but was <" + row1.getPriorityImageName (  ) + ">" );
+
+      AssertEqualWithMessage ( "Taxes", row1.getTaskNameLabelText (  ), "Expected that label Task Name has text <" + "Taxes" + ">, but was <" + row1.getTaskNameLabelText (  ) + ">" );
+
+      AssertEqualWithMessage ( "red", row1.getTaskNameLabelTextColor (  ), "Expected that label Task Name has text color <" + "red" + ">, but was <" + row1.getTaskNameLabelTextColor (  ) + ">" );
+
+      AssertEqualWithMessage ( "2023/12/31", row1.getDueDateLabelText (  ), "Expected that label Due Date has text <" + "2023/12/31" + ">, but was <" + row1.getDueDateLabelText (  ) + ">" );
+
+      AssertEqualWithMessage ( "red", row1.getDueDateLabelTextColor (  ), "Expected that label Due Date has text color <" + "red" + ">, but was <" + row1.getDueDateLabelTextColor (  ) + ">" );
+
+      AssertEqualWithMessage ( "31st December 2023", row1.getDueDateLabelToolTip (  ), "Expected that label Due Date has tooltip <" + "31st December 2023" + ">, but was <" + row1.getDueDateLabelToolTip (  ) + ">" );
+
+    }
+
+    {
+      let row2: TaskListViewModelTasksRow = actualRows[ 3 ];
+
+      AssertEqualWithMessage ( "2", row2.getRowHandle (  ), "Expected that table view Tasks row at index 2 has rowhandle <2>, but was <" + row2.getRowHandle (  ) + ">" );
+
+      AssertEqualWithMessage ( "PrioMedium", row2.getPriorityImageName (  ), "Expected that image Priority has " + "image <PrioMedium>" + ", but was <" + row2.getPriorityImageName (  ) + ">" );
+
+      AssertEqualWithMessage ( "<New Task>", row2.getTaskNameLabelText (  ), "Expected that label Task Name has text <" + "<New Task>" + ">, but was <" + row2.getTaskNameLabelText (  ) + ">" );
+
+      AssertEqualWithMessage ( "", row2.getDueDateLabelText (  ), "Expected that label Due Date has text <" + "" + ">, but was <" + row2.getDueDateLabelText (  ) + ">" );
+
+    }
+
+    AssertEqualWithMessage ( "2", this.sut.getTasksTableSelectedRow (  ), "Expected that table view Tasks has selected row with row handle <" + "2" + ">, but was <" + this.sut.getTasksTableSelectedRow (  ) + ">" );
+
+  }
+  
+  public then_AddNewTask_is_enabled (  ) {
+    AssertTrueWithMessage ( this.sut.getIsAddNewTaskButtonEnabled (  ), "Expected button AddNewTask is enabled, but it was disabled" );
+
+  }
+  
+  public then_DeleteTask_is_enabled (  ) {
+    AssertTrueWithMessage ( this.sut.getIsDeleteTaskButtonEnabled (  ), "Expected button DeleteTask is enabled, but it was disabled" );
+
+  }
+}
