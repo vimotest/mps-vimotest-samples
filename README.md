@@ -15,6 +15,19 @@ There is a gradle task `copyGeneratedSources` in the sub-project to copy the gen
 
 See: [Task Manager Example](taskmanager/Readme.md)
 
+### C++ and C#
+
+The same ViMoTest model also generates C++ and C# code. The view model, its logic and the test environment are implemented (without a GUI) in:
+
+| Language | Directory | Requirements | Build and run the tests (from the repository root) |
+|---|---|---|---|
+| C++ | `taskmanager-cpp` | C++17 compiler, CMake >= 3.14 | `gradlew testCppTaskManager` |
+| C# | `taskmanager-csharp` | .NET 9 SDK | `gradlew testCsharpTaskManager` |
+
+Both tasks first copy the generated sources from `source_gen` into the respective project. Set `CMAKE_PATH` / `CTEST_PATH` if the CMake tools are not on the `PATH`.
+
+The languages are selected by the generation plan of the solution `de.vimotest.examples.taskmanager` (facet *Custom Generation*): `de.vimotest.genplan.main` generates all languages, while e.g. `de.vimotest.genplan.vimotestToJava` generates only Java.
+
 ## Getting Started
 
 ## Setup Option 1: Via Gradle

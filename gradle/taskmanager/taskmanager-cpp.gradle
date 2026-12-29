@@ -1,0 +1,38 @@
+def cppProjectDir = "$projectDir/taskmanager-cpp"
+def cmakePath = System.getenv('CMAKE_PATH') ?: 'cmake'
+def ctestPath = System.getenv('CTEST_PATH') ?: 'ctest'
+
+task copyGeneratedCppSources(type: Sync) {
+    group 'taskmanager'
+    description 'Copy the generated C++ sources to taskmanager-cpp'
+
+    from taskmanagerSourceGenDir
+    into "$cppProjectDir/src/generated"
+    include '**/*.h', '**/*.cpp', '**/*.cmake'
+    exclude '**/*TestEnvironmentImpl.*'
+    includeEmptyDirs = false
+}
+
+task configureCppTaskManager(type: Exec) {
+    group 'taskmanager'
+    description 'Configure the C++ task manager'
+    dependsOn copyGeneratedCppSources
+
+    commandLine cmakePath, '-S', cppProjectDir, '-B', "$cppProjectDir/build"
+}
+
+task buildCppTaskManager(type: Exec) {
+    group 'taskmanager'
+    description 'Build the C++ task manager'
+    dependsOn configureCppTaskManager
+
+    commandLine cmakePath, '--build', "$cppProjectDir/build", '--config', 'Debug', '--parallel'
+}
+
+task testCppTaskManager(type: Exec) {
+    group 'taskmanager'
+    description 'Run the generated C++ tests'
+    dependsOn buildCppTaskManager
+
+    commandLine ctestPath, '--test-dir', "$cppProjectDir/build", '-C', 'Debug', '--output-on-failure', '--no-tests=error'
+}
