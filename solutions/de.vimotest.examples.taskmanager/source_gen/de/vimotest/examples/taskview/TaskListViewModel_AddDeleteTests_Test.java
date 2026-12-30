@@ -49,7 +49,7 @@ public class TaskListViewModel_AddDeleteTests_Test {
     this.then_Tasks_has_2_rows_and_selected_row_handle_1_2();
   }
   @Test
-  public void test_Delete_Task_given_threeTasks_when_LoadViewModel_and_click_DeleteTask_and_click_DeleteTask_and_click_DeleteTask_then_Tasks_has_0_rows() throws Exception {
+  public void test_Delete_Task_given_threeTasks_when_LoadViewModel_and_click_DeleteTask_and_click_DeleteTask_and_click_DeleteTask_then_Tasks_has_0_rows_and_call_TaskListView_ConfirmDeletion__() throws Exception {
     this.given_threeTasks();
     this.BuildSut();
     this.when_LoadViewModel();
@@ -57,6 +57,7 @@ public class TaskListViewModel_AddDeleteTests_Test {
     this.when_click_DeleteTask();
     this.when_click_DeleteTask();
     this.then_Tasks_has_0_rows();
+    this.then_call_TaskListView_ConfirmDeletion__();
   }
   @Test
   public void test_Delete_disabled_if_nothing_selected_given_emptyTasks_when_LoadViewModel_and_select_row_0_in_Tasks_and_click_DeleteTask_then_AddNewTask_is_enabled_and_DeleteTask_is_not_enabled() throws Exception {
@@ -175,6 +176,10 @@ public class TaskListViewModel_AddDeleteTests_Test {
   public void then_Tasks_has_0_rows() {
     List<TaskListViewModelTasksRow> actualRows = this.sut.getTasksTableRows();
     Assert.assertEquals("Expected that table view Tasks has 0 rows, but has " + Integer.toString(actualRows.size()), Integer.valueOf(0), Integer.valueOf(actualRows.size()));
+  }
+  public void then_call_TaskListView_ConfirmDeletion__() {
+    TaskListViewSpy spy = this.testEnvironment.getTaskListView();
+    Assert.assertEquals("Expected that TaskListView.ConfirmDeletion was called exactly 3 times, but was " + Integer.toString(spy.ConfirmDeletionCallInfos.size()), Integer.valueOf(3), Integer.valueOf(spy.ConfirmDeletionCallInfos.size()));
   }
   public void then_AddNewTask_is_enabled() {
     Assert.assertTrue("Expected button AddNewTask is enabled, but it was disabled", this.sut.getIsAddNewTaskButtonEnabled());

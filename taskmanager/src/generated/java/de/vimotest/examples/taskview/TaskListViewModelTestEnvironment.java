@@ -7,4 +7,5 @@ public abstract class TaskListViewModelTestEnvironment {
   public abstract void Init();
   public abstract void SetDataTableJson(String json);
   public abstract TaskListViewModel BuildSut();
+  public abstract TaskListViewSpy getTaskListView();
 }

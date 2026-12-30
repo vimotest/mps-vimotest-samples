@@ -7,7 +7,7 @@ task copyGeneratedCsharpSources(type: Sync) {
     from taskmanagerSourceGenDir
     into "$csharpProjectDir/TaskManager/Generated"
     include '**/*.cs'
-    exclude '**/*Tests.cs', '**/*TestEnvironment*.cs'
+    exclude '**/*Tests.cs', '**/*TestEnvironment*.cs', '**/*Spy.cs'
     includeEmptyDirs = false
 }
 
@@ -17,7 +17,7 @@ task copyGeneratedCsharpTests(type: Sync) {
 
     from taskmanagerSourceGenDir
     into "$csharpProjectDir/TaskManager.Tests/Generated"
-    include '**/*Tests.cs', '**/*TestEnvironment.cs'
+    include '**/*Tests.cs', '**/*TestEnvironment.cs', '**/*Spy.cs'
     includeEmptyDirs = false
 }
 

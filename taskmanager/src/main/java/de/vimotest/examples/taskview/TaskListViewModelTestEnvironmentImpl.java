@@ -10,9 +10,11 @@ import java.util.Collection;
 
 public class TaskListViewModelTestEnvironmentImpl extends TaskListViewModelTestEnvironment {
   private String tasksJson = "";
+  private final TaskListViewSpy taskListView = new TaskListViewSpy();
 
   @Override
   public void Init() {
+    taskListView.setWrapped(() -> true);
   }
   @Override
   public TaskListViewModel BuildSut() {
@@ -20,7 +22,11 @@ public class TaskListViewModelTestEnvironmentImpl extends TaskListViewModelTestE
     if (!tasksJson.isEmpty()) {
       taskManager.addTasks(parseTasksFromJson());
     }
-    return new TaskListViewModelImpl(taskManager);
+    return new TaskListViewModelImpl(taskManager, taskListView);
+  }
+  @Override
+  public TaskListViewSpy getTaskListView() {
+    return taskListView;
   }
 
   private Collection<Task> parseTasksFromJson() {

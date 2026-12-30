@@ -1,0 +1,8 @@
+
+
+
+
+abstract class TaskListView {
+  
+  public abstract ConfirmDeletion (  ) : Boolean  ;
+}

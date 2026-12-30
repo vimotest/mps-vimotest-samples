@@ -13,13 +13,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class TaskListViewModelImplTest {
     private TaskManager taskManager;
     private TaskListViewModelImpl viewModel;
+    private boolean deletionConfirmed = true;
 
     @BeforeEach
     public void setUp() {
         taskManager = new TaskManager();
         taskManager.addTask("A", "", "low");
         taskManager.addTask("B", "", "low");
-        viewModel = new TaskListViewModelImpl(taskManager);
+        viewModel = new TaskListViewModelImpl(taskManager, () -> deletionConfirmed);
         viewModel.loadViewModel();
     }
 
@@ -37,5 +38,16 @@ public class TaskListViewModelImplTest {
 
         List<String> names = taskManager.getTasks().stream().map(Task::getName).collect(Collectors.toList());
         assertEquals(List.of("B"), names);
+    }
+
+    @Test
+    public void rejectedConfirmationKeepsTheTask() {
+        deletionConfirmed = false;
+
+        viewModel.deleteTaskButtonClicked();
+
+        assertEquals(2, viewModel.getTasksTableRows().size());
+        assertEquals(2, taskManager.getTasks().size());
+        assertEquals("0", viewModel.getTasksTableSelectedRow());
     }
 }

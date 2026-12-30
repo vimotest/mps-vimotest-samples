@@ -1,13 +1,14 @@
 #pragma once
 
 #include <memory>
+#include "TaskListView.h"
 #include "TaskListViewModel.h"
 #include "logic/TaskManager.h"
 
 class TaskListViewModelImpl : public TaskListViewModel
 {
 public:
-  explicit TaskListViewModelImpl(std::shared_ptr<TaskManager> taskManager);
+  TaskListViewModelImpl(std::shared_ptr<TaskManager> taskManager, std::shared_ptr<TaskListView> view);
 
   std::vector<std::shared_ptr<TaskListViewModelTasksRow>> getTasksTableRows() override;
   std::string getTasksTableSelectedRow() override;
@@ -22,6 +23,7 @@ private:
   void updateRows();
 
   std::shared_ptr<TaskManager> taskManager;
+  std::shared_ptr<TaskListView> view;
   std::vector<std::shared_ptr<TaskListViewModelTasksRow>> rows;
   std::string selectedRow;
   bool isLoaded = false;

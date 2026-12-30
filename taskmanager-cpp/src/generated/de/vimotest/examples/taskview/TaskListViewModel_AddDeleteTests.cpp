@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 #include "TaskListViewModelTasksRow.h"
+#include "TaskListViewSpy.h"
 #include "TaskListViewModelTestEnvironmentImpl.h"
 
 class TaskListViewModel_AddDeleteTests : public testing::Test
@@ -36,6 +37,7 @@ class TaskListViewModel_AddDeleteTests : public testing::Test
   virtual void then_Tasks_has_2_rows_and_selected_row_handle_2() ;
   virtual void then_Tasks_has_2_rows_and_selected_row_handle_1_2() ;
   virtual void then_Tasks_has_0_rows() ;
+  virtual void then_call_TaskListView_ConfirmDeletion__() ;
   virtual void then_AddNewTask_is_enabled() ;
   virtual void then_DeleteTask_is_not_enabled() ;
   protected:
@@ -125,9 +127,9 @@ TEST_F(TaskListViewModel_AddDeleteTests,  Delete_Task_given_threeTasks_when_Load
 
 ///    when: LoadViewModel and click DeleteTask and click DeleteTask and click DeleteTask
 
-///    then: Tasks has 0 rows
+///    then: Tasks has 0 rows and call TaskListView.ConfirmDeletion([])
 
-TEST_F(TaskListViewModel_AddDeleteTests,  Delete_Task_given_threeTasks_when_LoadViewModel_and_click_DeleteTask_and_click_DeleteTask_and_click_DeleteTask_then_Tasks_has_0_rows) 
+TEST_F(TaskListViewModel_AddDeleteTests,  Delete_Task_given_threeTasks_when_LoadViewModel_and_click_DeleteTask_and_click_DeleteTask_and_click_DeleteTask_then_Tasks_has_0_rows_and_call_TaskListView_ConfirmDeletion__) 
 {
   this->given_threeTasks();
   this->BuildSut();
@@ -136,6 +138,7 @@ TEST_F(TaskListViewModel_AddDeleteTests,  Delete_Task_given_threeTasks_when_Load
   this->when_click_DeleteTask();
   this->when_click_DeleteTask();
   this->then_Tasks_has_0_rows();
+  this->then_call_TaskListView_ConfirmDeletion__();
 }
 
 /// Scenario: Delete disabled if nothing selected
@@ -281,6 +284,12 @@ void TaskListViewModel_AddDeleteTests::then_Tasks_has_0_rows( )
 {
   auto actualRows = this->sut->getTasksTableRows();
   EXPECT_EQ(0, actualRows.size()) << std::string("Expected that table view Tasks has 0 rows, but has ") + std::to_string(actualRows.size());
+}
+
+void TaskListViewModel_AddDeleteTests::then_call_TaskListView_ConfirmDeletion__( ) 
+{
+  auto spy = this->testEnvironment->getTaskListView();
+  EXPECT_EQ(3, spy->ConfirmDeletionCallInfos.size()) << std::string("Expected that TaskListView.ConfirmDeletion was called exactly 3 times, but was ") + std::to_string(spy->ConfirmDeletionCallInfos.size());
 }
 
 void TaskListViewModel_AddDeleteTests::then_AddNewTask_is_enabled( ) 

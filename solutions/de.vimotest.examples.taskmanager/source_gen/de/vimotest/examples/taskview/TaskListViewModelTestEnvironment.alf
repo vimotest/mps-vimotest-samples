@@ -9,4 +9,6 @@ abstract class TaskListViewModelTestEnvironment {
   public abstract SetDataTableJson (   in json: String  ) ;
   
   public abstract BuildSut (  ) : TaskListViewModel  ;
+  
+  public abstract getTaskListView (  ) : TaskListViewSpy  ;
 }

@@ -99,11 +99,11 @@ public class TaskListViewModel_AddDeleteTests
     Scenario: Delete Task
       given: threeTasks
        when: LoadViewModel and click DeleteTask and click DeleteTask and click DeleteTask
-       then: Tasks has 0 rows
+       then: Tasks has 0 rows and call TaskListView.ConfirmDeletion([])
    */
  
   [ Microsoft.VisualStudio.TestTools.UnitTesting.TestMethod]
-  public void Delete_Task_given_threeTasks_when_LoadViewModel_and_click_DeleteTask_and_click_DeleteTask_and_click_DeleteTask_then_Tasks_has_0_rows()
+  public void Delete_Task_given_threeTasks_when_LoadViewModel_and_click_DeleteTask_and_click_DeleteTask_and_click_DeleteTask_then_Tasks_has_0_rows_and_call_TaskListView_ConfirmDeletion__()
   {
     this.given_threeTasks();
     this.BuildSut();
@@ -112,6 +112,7 @@ public class TaskListViewModel_AddDeleteTests
     this.when_click_DeleteTask();
     this.when_click_DeleteTask();
     this.then_Tasks_has_0_rows();
+    this.then_call_TaskListView_ConfirmDeletion__();
   }
  
   /*
@@ -280,6 +281,12 @@ public class TaskListViewModel_AddDeleteTests
   {
     var actualRows = this.sut.getTasksTableRows();
     Assert.AreEqual(0, actualRows.Count, "Expected that table view Tasks has 0 rows, but has " + Convert.ToString(actualRows.Count));
+  }
+ 
+    public   virtual void then_call_TaskListView_ConfirmDeletion__()
+  {
+    var spy = this.testEnvironment.getTaskListView();
+    Assert.AreEqual(3, spy.ConfirmDeletionCallInfos.Count, "Expected that TaskListView.ConfirmDeletion was called exactly 3 times, but was " + Convert.ToString(spy.ConfirmDeletionCallInfos.Count));
   }
  
     public   virtual void then_AddNewTask_is_enabled()

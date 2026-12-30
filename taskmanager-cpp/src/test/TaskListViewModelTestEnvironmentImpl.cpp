@@ -9,6 +9,12 @@
 
 namespace
 {
+  class ConfirmingTaskListView : public TaskListView
+  {
+  public:
+    bool ConfirmDeletion() override { return true; }
+  };
+
   // The test data uses unquoted keys, e.g. [ { id:"0", name:"A" } ], which strict JSON libraries
   // reject. The format is flat with string values only, so two regular expressions are sufficient.
   std::vector<Task> parseTasks(const std::string& json)
@@ -41,6 +47,8 @@ namespace
 void TaskListViewModelTestEnvironmentImpl::Init()
 {
   tasksJson.clear();
+  taskListView = std::make_shared<TaskListViewSpy>();
+  taskListView->setWrapped(std::make_shared<ConfirmingTaskListView>());
 }
 
 void TaskListViewModelTestEnvironmentImpl::SetDataTableJson(std::string json)
@@ -52,5 +60,10 @@ std::shared_ptr<TaskListViewModel> TaskListViewModelTestEnvironmentImpl::BuildSu
 {
   auto taskManager = std::make_shared<TaskManager>();
   taskManager->addTasks(parseTasks(tasksJson));
-  return std::make_shared<TaskListViewModelImpl>(taskManager);
+  return std::make_shared<TaskListViewModelImpl>(taskManager, taskListView);
+}
+
+std::shared_ptr<TaskListViewSpy> TaskListViewModelTestEnvironmentImpl::getTaskListView()
+{
+  return taskListView;
 }

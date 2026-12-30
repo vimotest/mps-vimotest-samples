@@ -10,8 +10,14 @@
       <concept id="777152910168881023" name="de.vimotest.types.structure.AbstractStructType" flags="ng" index="103Zsb">
         <child id="777152910168882908" name="contents" index="103ZUC" />
       </concept>
+      <concept id="7808764115844896567" name="de.vimotest.types.structure.BoolType" flags="ng" index="1nBHEw" />
       <concept id="7922086861527425651" name="de.vimotest.types.structure.StringValue" flags="ng" index="1wOkDO">
         <property id="7922086861527426429" name="value" index="1wOkPU" />
+      </concept>
+    </language>
+    <language id="bf897046-1e4e-4c49-b9d6-a7ab6d3f8703" name="alfi">
+      <concept id="2021446509811517476" name="alfi.structure.TypedElementDefinition" flags="ng" index="3xMlr7">
+        <child id="2021446509811517477" name="typeName" index="3xMlr6" />
       </concept>
     </language>
     <language id="ceab5195-25ea-4f22-9b92-103b95ca8c0c" name="jetbrains.mps.lang.core">
@@ -30,6 +36,11 @@
       </concept>
       <concept id="3922717397912187313" name="de.vimotest.viewmodel.testing.structure.ImageSourceCheckValue" flags="ng" index="2mJbG1">
         <child id="173640931447457367" name="expectedImage" index="3n32fm" />
+      </concept>
+      <concept id="5843239545669039248" name="de.vimotest.viewmodel.testing.structure.DependencyCallAssertion" flags="ng" index="w2mZS">
+        <property id="5843239545669041255" name="atLeastCount" index="w2msf" />
+        <reference id="5843239545669041261" name="targetDependency" index="w2ms5" />
+        <reference id="5843239545669041262" name="targetOperation" index="w2ms6" />
       </concept>
       <concept id="3922717397912187253" name="de.vimotest.viewmodel.testing.structure.ImageCheck" flags="ng" index="2mJbJ5">
         <child id="3922717397912187254" name="checks" index="2mJbJ6" />
@@ -113,6 +124,20 @@
       <concept id="885291782481719619" name="de.vimotest.viewmodel.structure.ViewWidgetFeature" flags="ng" index="25b05G">
         <property id="5555266676524595291" name="supported" index="2VM7R0" />
       </concept>
+      <concept id="5995965180310456936" name="de.vimotest.viewmodel.structure.OperationResult" flags="ng" index="hcvzS" />
+      <concept id="5995965180289235692" name="de.vimotest.viewmodel.structure.ViewCallbackDependency" flags="ng" index="jXsxW" />
+      <concept id="5995965180289368276" name="de.vimotest.viewmodel.structure.IDependencyDefinition" flags="ngI" index="jXV94">
+        <child id="5008073225018639679" name="operations" index="RSskJ" />
+      </concept>
+      <concept id="7095654166980083171" name="de.vimotest.viewmodel.structure.DependencySection" flags="ng" index="2PDISX">
+        <child id="5008073225018640442" name="contents" index="RSswE" />
+      </concept>
+      <concept id="5008073225018639227" name="de.vimotest.viewmodel.structure.DependencyOperation" flags="ng" index="RSsdF">
+        <child id="5995965180310456935" name="result" index="hcvzR" />
+      </concept>
+      <concept id="3831674467163278645" name="de.vimotest.viewmodel.structure.IReferenceableDependency" flags="ngI" index="137PEl">
+        <property id="827932388927040129" name="supportsSpying" index="ft0au" />
+      </concept>
       <concept id="3426927311333626895" name="de.vimotest.viewmodel.structure.ClosedImageSet" flags="ng" index="28FJ0O">
         <child id="3426927311333626898" name="imageRefs" index="28FJ0D" />
       </concept>
@@ -157,6 +182,7 @@
       </concept>
       <concept id="777152910168882960" name="de.vimotest.viewmodel.structure.ViewModel" flags="ng" index="103ZX$">
         <property id="4513875792335097421" name="baseName" index="$YGLj" />
+        <child id="7095654166980012337" name="dependencySection" index="2PDvFJ" />
         <child id="777152910168882972" name="commandSection" index="103ZXC" />
         <child id="777152910168882975" name="stateSection" index="103ZXF" />
       </concept>
@@ -737,6 +763,13 @@
             </node>
           </node>
         </node>
+        <node concept="DUd2R" id="3kVcB7dQm06" role="1s$QAX">
+          <node concept="w2mZS" id="3kVcB7dQm07" role="DUiSb">
+            <property role="w2msf" value="3" />
+            <ref role="w2ms5" node="3kVcB7dQm02" resolve="TaskListView" />
+            <ref role="w2ms6" node="3kVcB7dQm03" resolve="ConfirmDeletion" />
+          </node>
+        </node>
       </node>
       <node concept="1IbZgy" id="6RKU0sdQXMr" role="DUd2K">
         <node concept="1wOnht" id="6RKU0sdQXMt" role="DUiTU">
@@ -968,6 +1001,17 @@
         </node>
         <node concept="C4FCg" id="4w1hye2EyiR" role="2X2XNc" />
         <node concept="3Vw88h" id="4w1hye2EyiS" role="2X2XNd" />
+      </node>
+    </node>
+    <node concept="2PDISX" id="3kVcB7dQm01" role="2PDvFJ">
+      <node concept="jXsxW" id="3kVcB7dQm02" role="RSswE">
+        <property role="ft0au" value="true" />
+        <node concept="RSsdF" id="3kVcB7dQm03" role="RSskJ">
+          <property role="TrG5h" value="ConfirmDeletion" />
+          <node concept="hcvzS" id="3kVcB7dQm04" role="hcvzR">
+            <node concept="1nBHEw" id="3kVcB7dQm05" role="3xMlr6" />
+          </node>
+        </node>
       </node>
     </node>
   </node>

@@ -1,5 +1,6 @@
 package de.vimotest.examples.taskview.viewmodel;
 
+import de.vimotest.examples.taskview.TaskListView;
 import de.vimotest.examples.taskview.TaskListViewModel;
 import de.vimotest.examples.taskview.TaskListViewModelTasksRow;
 import de.vimotest.examples.taskview.logic.Task;
@@ -21,9 +22,11 @@ public class TaskListViewModelImpl extends TaskListViewModel {
     private BooleanProperty deleteTaskButtonEnabled = new SimpleBooleanProperty(false);
 
     private TaskManager taskManager;
+    private TaskListView view;
 
-    public TaskListViewModelImpl(TaskManager taskManager) {
+    public TaskListViewModelImpl(TaskManager taskManager, TaskListView view) {
         this.taskManager = taskManager;
+        this.view = view;
 
         this.tasks = FXCollections.observableArrayList();
         for (Task task : taskManager.getTasks()) {
@@ -108,7 +111,7 @@ public class TaskListViewModelImpl extends TaskListViewModel {
                 .filter(task -> task.getRowHandle().equals(selectedRow.get()))
                 .findFirst()
                 .orElse(null);
-        if (selectedTask != null) {
+        if (selectedTask != null && view.ConfirmDeletion()) {
             int index = tasks.indexOf(selectedTask);
             taskManager.deleteTask(Integer.parseInt(selectedTask.getId()));
             tasks.remove(selectedTask);

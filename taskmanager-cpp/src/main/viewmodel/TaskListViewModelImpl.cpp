@@ -5,8 +5,8 @@
 #include <utility>
 #include "TaskListViewModelTasksRowImpl.h"
 
-TaskListViewModelImpl::TaskListViewModelImpl(std::shared_ptr<TaskManager> taskManager)
-    : taskManager(std::move(taskManager))
+TaskListViewModelImpl::TaskListViewModelImpl(std::shared_ptr<TaskManager> taskManager, std::shared_ptr<TaskListView> view)
+    : taskManager(std::move(taskManager)), view(std::move(view))
 {
 }
 
@@ -53,7 +53,7 @@ void TaskListViewModelImpl::deleteTaskButtonClicked()
 {
   const auto selected = std::find_if(rows.begin(), rows.end(),
       [this](const auto& row) { return row->getRowHandle() == selectedRow; });
-  if (selected == rows.end())
+  if (selected == rows.end() || !view->ConfirmDeletion())
   {
     return;
   }

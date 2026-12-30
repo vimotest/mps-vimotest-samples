@@ -1,0 +1,35 @@
+
+
+
+
+class TaskListViewSpy specializes TaskListView {
+  
+  private wrapped : TaskListView  ;
+  
+  
+  public setWrapped (   in wrappedObject: TaskListView  ) {
+    this.wrapped = wrappedObject;
+
+  }
+  
+  
+  public datatype ConfirmDeletionCallInfo {
+
+  }
+  
+  public ConfirmDeletionCallInfos : ConfirmDeletionCallInfo [ * ]  ;
+  
+  public ConfirmDeletion (  ) : Boolean  {
+    let callInfo: ConfirmDeletionCallInfo = new ConfirmDeletionCallInfo (  );
+
+    this.ConfirmDeletionCallInfos->add ( callInfo );
+
+    if ( this.wrapped != null ) {
+      return this.wrapped.ConfirmDeletion (  );
+
+    } 
+
+    return false;
+
+  }
+}

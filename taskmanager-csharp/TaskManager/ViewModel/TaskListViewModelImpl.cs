@@ -7,13 +7,15 @@ namespace ViMoTest.Examples.TaskView.ViewModel
     public class TaskListViewModelImpl : TaskListViewModel
     {
         private readonly Logic.TaskManager taskManager;
+        private readonly TaskListView view;
         private List<TaskListViewModelTasksRow> rows = new List<TaskListViewModelTasksRow>();
         private string selectedRow = "";
         private bool isLoaded;
 
-        public TaskListViewModelImpl(Logic.TaskManager taskManager)
+        public TaskListViewModelImpl(Logic.TaskManager taskManager, TaskListView view)
         {
             this.taskManager = taskManager;
+            this.view = view;
         }
 
         public override List<TaskListViewModelTasksRow> getTasksTableRows() => rows;
@@ -46,7 +48,7 @@ namespace ViMoTest.Examples.TaskView.ViewModel
         public override void deleteTaskButtonClicked()
         {
             var index = rows.FindIndex(row => row.getRowHandle() == selectedRow);
-            if (index < 0)
+            if (index < 0 || !view.ConfirmDeletion())
             {
                 return;
             }

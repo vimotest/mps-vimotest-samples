@@ -98,9 +98,9 @@ class TaskListViewModel_AddDeleteTests {
   Scenario: Delete Task
     given: threeTasks
      when: LoadViewModel and click DeleteTask and click DeleteTask and click DeleteTask
-     then: Tasks has 0 rows */
+     then: Tasks has 0 rows and call TaskListView.ConfirmDeletion([]) */
 
-  public Delete_Task_given_threeTasks_when_LoadViewModel_and_click_DeleteTask_and_click_DeleteTask_and_click_DeleteTask_then_Tasks_has_0_rows (  ) {
+  public Delete_Task_given_threeTasks_when_LoadViewModel_and_click_DeleteTask_and_click_DeleteTask_and_click_DeleteTask_then_Tasks_has_0_rows_and_call_TaskListView_ConfirmDeletion__ (  ) {
     this.given_threeTasks (  );
 
     this.BuildSut (  );
@@ -114,6 +114,8 @@ class TaskListViewModel_AddDeleteTests {
     this.when_click_DeleteTask (  );
 
     this.then_Tasks_has_0_rows (  );
+
+    this.then_call_TaskListView_ConfirmDeletion__ (  );
 
   }
   /** 
@@ -322,6 +324,13 @@ class TaskListViewModel_AddDeleteTests {
     let actualRows: TaskListViewModelTasksRow [] = this.sut.getTasksTableRows (  );
 
     AssertEqualWithMessage ( 0, actualRows->size (  ), "Expected that table view Tasks has 0 rows, but has " + IntegerFunctions:: ToString ( actualRows->size (  ) ) );
+
+  }
+  
+  public then_call_TaskListView_ConfirmDeletion__ (  ) {
+    let spy: TaskListViewSpy = this.testEnvironment.getTaskListView (  );
+
+    AssertEqualWithMessage ( 3, spy.ConfirmDeletionCallInfos->size (  ), "Expected that TaskListView.ConfirmDeletion was called exactly 3 times, but was " + IntegerFunctions:: ToString ( spy.ConfirmDeletionCallInfos->size (  ) ) );
 
   }
   

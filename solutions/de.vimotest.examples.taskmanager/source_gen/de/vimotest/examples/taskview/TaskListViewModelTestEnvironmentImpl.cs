@@ -19,4 +19,9 @@ public class TaskListViewModelTestEnvironmentImpl : TaskListViewModelTestEnviron
   {
     return null;
   }
+ 
+    public   override TaskListViewSpy getTaskListView()
+  {
+    return null;
+  }
 }

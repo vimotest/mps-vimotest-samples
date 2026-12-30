@@ -4,7 +4,9 @@ import de.vimotest.examples.taskview.logic.TaskManager;
 import de.vimotest.examples.taskview.viewmodel.TaskListViewModelImpl;
 import de.vimotest.examples.taskview.viewmodel.TaskListViewModelTasksRowImpl;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -26,7 +28,7 @@ public class MainApp extends Application {
         taskManager.addTask("Task 1", "2020-01-01", "low");
         taskManager.addTask("Task 2", "2020-01-02", "high");
 
-        TaskListViewModelImpl taskListViewModel = new TaskListViewModelImpl(taskManager);
+        TaskListViewModelImpl taskListViewModel = new TaskListViewModelImpl(taskManager, this::confirmDeletion);
 
         // Create TableView
         TableView<TaskListViewModelTasksRowImpl> taskTable = new TableView<>(taskListViewModel.getTasks());
@@ -114,6 +116,11 @@ public class MainApp extends Application {
         primaryStage.setTitle("Task Manager");
         primaryStage.setScene(scene);
         primaryStage.show();
+    }
+
+    private boolean confirmDeletion() {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Delete the selected task?");
+        return alert.showAndWait().filter(ButtonType.OK::equals).isPresent();
     }
 
     public static void main(String[] args) {

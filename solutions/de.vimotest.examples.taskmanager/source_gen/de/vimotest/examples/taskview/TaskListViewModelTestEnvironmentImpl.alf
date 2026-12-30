@@ -14,4 +14,9 @@ class TaskListViewModelTestEnvironmentImpl specializes TaskListViewModelTestEnvi
     return null;
 
   }
+  
+  public getTaskListView (  ) : TaskListViewSpy  {
+    return null;
+
+  }
 }

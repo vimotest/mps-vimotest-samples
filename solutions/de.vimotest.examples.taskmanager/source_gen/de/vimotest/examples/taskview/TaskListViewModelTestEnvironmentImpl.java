@@ -14,4 +14,8 @@ public class TaskListViewModelTestEnvironmentImpl extends TaskListViewModelTestE
   public TaskListViewModel BuildSut() {
     return null;
   }
+  @Override
+  public TaskListViewSpy getTaskListView() {
+    return null;
+  }
 }
